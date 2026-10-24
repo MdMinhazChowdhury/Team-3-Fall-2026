@@ -1,0 +1,13 @@
+[project]
+name = "blackjack-simulator"
+version = "0.1.0"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+markers = [
+    "sunny: normal, expected use",
+    "rainy: invalid input or illegal action",
+    "boundary: edge values (0, exact balance, 21, 17, empty deck)",
+]
