@@ -1,8 +1,9 @@
-# Blackjack Simulator - Game Logic (Sprint 1, Person C)
+# Team-3-Fall-2026
+## Blackjack Simulator - Game Logic (Sprint 1, Person C)
 
 Game logic only, no GUI code (NFR10). Player, Stats, and DatabaseManager are stubbed in `tests/stubs.py` until the real classes are ready.
 
-## Layout
+### Layout
 ```
 src/blackjack/
   card.py      Card
@@ -18,14 +19,14 @@ tests/
 docs/test_cases.md   Test case list with results
 ```
 
-## Run tests
+### Run tests
 ```
 pip install pytest
 python -m pytest            # all
 python -m pytest -m rainy   # only rainy-day (also: sunny, boundary)
 ```
 
-## Using it from the GUI
+### Using it from the GUI
 ```python
 from blackjack import GameFactory
 
@@ -41,7 +42,7 @@ if game.state == "round_over":
 Game.getRules()                     # rules + card values text (FR1)
 ```
 
-## Interface expected from Player / DatabaseManager
+### Interface expected from Player / DatabaseManager
 | Call | Notes |
 |---|---|
 | `player.getBalance() -> int` | |
@@ -51,7 +52,7 @@ Game.getRules()                     # rules + card values text (FR1)
 | `db.saveHand(player, hand, outcome, payout) -> bool` | once per hand; `hand.actions` holds the actions taken |
 | `db.updateBalance(player)` | once per round, after payouts (NFR5) |
 
-## Rule decisions
+### Rule decisions
 - Dealer stands on all 17s, including soft 17.
 - One split per round. Split aces get one card each. 21 after a split is not blackjack (pays 1:1).
 - Double allowed on any two-card hand, including after a split.
