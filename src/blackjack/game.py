@@ -12,6 +12,10 @@ uses this part of their interface:
     player.stats.update(outcome, payout)
     db.saveHand(player, hand, outcome, payout) -> bool
     db.updateBalance(player)
+
+Saving (NFR5): a database error never crashes or undoes a round. The error is listed in
+`saveErrors`, the hand is kept in `pendingSaves`, and it is saved again at the end of the
+next round. At most the round in progress can be lost.
 """
 from dataclasses import dataclass
 
@@ -91,6 +95,8 @@ class Game:
         self.results = []
         self.state = BETTING
         self.lastError = ""
+        self.saveErrors = []      # database errors from the last resolveRound() (shown by the GUI)
+        self.pendingSaves = []    # hands that failed to save; retried next round
 
     # ---------- queries for the GUI ----------
     @staticmethod
@@ -186,32 +192,49 @@ class Game:
     def playerAction(self, action: str) -> bool:
         """Single entry point for the GUI's Hit / Stand / Double / Split buttons."""
         self.lastError = ""
-        hand = self.activeHand()
-        if not self.validateAction(action, hand):
-            return False
-        {HIT: self.hit, STAND: self.stand, DOUBLE: self.doubleDown, SPLIT: self.split}[action](hand)
-        return True
+        handler = {HIT: self.hit, STAND: self.stand, DOUBLE: self.doubleDown, SPLIT: self.split}.get(action)
+        if handler is None:
+            return self.validateAction(action)      # records "Unknown action" / "No round" error
+        return handler()
 
-    def hit(self, hand) -> None:
+    # Each action validates itself, so calling it directly can't skip the rules (defect D1).
+    def hit(self, hand=None) -> bool:
+        hand = self._handFor(hand)
+        if not self.validateAction(HIT, hand):
+            return False
         hand.actions.append(HIT)
         hand.addCard(self._draw())
         if hand.calculateValue() >= 21:      # bust, or 21 - nothing left to decide
             self._finishHand(hand)
+        return True
 
-    def stand(self, hand) -> None:
+    def stand(self, hand=None) -> bool:
+        hand = self._handFor(hand)
+        if not self.validateAction(STAND, hand):
+            return False
         hand.actions.append(STAND)
         self._finishHand(hand)
+        return True
 
-    def doubleDown(self, hand) -> None:
-        self.player.placeBet(hand.bet)
+    def doubleDown(self, hand=None) -> bool:
+        hand = self._handFor(hand)
+        if not self.validateAction(DOUBLE, hand):
+            return False
+        if not self.player.placeBet(hand.bet):
+            return self._fail("Not enough chips to double down.")
         hand.actions.append(DOUBLE)
         hand.bet *= 2
         hand.isDoubled = True
         hand.addCard(self._draw())
         self._finishHand(hand)
+        return True
 
-    def split(self, hand) -> None:
-        self.player.placeBet(hand.bet)
+    def split(self, hand=None) -> bool:
+        hand = self._handFor(hand)
+        if not self.validateAction(SPLIT, hand):
+            return False
+        if not self.player.placeBet(hand.bet):
+            return self._fail("Not enough chips to split.")
         hand.actions.append(SPLIT)
         new_hand = self.factory.create_hand(bet=hand.bet, isSplitHand=True)
         new_hand.actions.append(SPLIT)
@@ -225,10 +248,17 @@ class Game:
             if split_aces or h.calculateValue() == 21:
                 h.isStood = True            # split aces get one card each
         self._advance()
+        return True
 
     def resolveRound(self) -> list:
         """Dealer plays, each hand is scored and paid, everything is saved (FR8-FR10, NFR5).
-        Returns the outcome of each player hand, in order."""
+        Returns the outcome of each player hand, in order.
+        Only runs once per round, after every hand is finished (defect D2); otherwise it
+        changes nothing and returns the current results."""
+        if self.state != PLAYER_TURN or not all(h.isStood for h in self.hands):
+            self._fail("The round can't be resolved now.")
+            return [r.outcome for r in self.results]
+
         live = [h for h in self.hands if not h.isBust() and not h.isBlackjack()]
         if live and not self.dealer.hand.isBlackjack():
             self.dealer.playTurn(_AutoRefillDeck(self))
@@ -243,12 +273,24 @@ class Game:
             if returned:
                 self.player.adjustBalance(returned)
             self.player.stats.update(outcome, net)
-            self.db.saveHand(self.player, hand, outcome, net)
+            self.pendingSaves.append((hand, outcome, net))
             self.results.append(RoundResult(hand, outcome, net, self.explainResult(hand, outcome)))
 
-        self.db.updateBalance(self.player)
         self.state = ROUND_OVER
+        self.saveRound()
         return [r.outcome for r in self.results]
+
+    def saveRound(self) -> bool:
+        """Save every unsaved hand (oldest first), then the balance (NFR5).
+        Never raises: failures go to saveErrors and unsaved hands stay in pendingSaves."""
+        self.saveErrors = []
+        still_pending = []
+        for hand, outcome, net in self.pendingSaves:
+            if not self._safeSave(self.db.saveHand, self.player, hand, outcome, net):
+                still_pending.append((hand, outcome, net))
+        self.pendingSaves = still_pending
+        self._safeSave(self.db.updateBalance, self.player)
+        return not self.saveErrors
 
     # ---------- scoring ----------
     def determineOutcome(self, hand) -> str:
@@ -300,6 +342,18 @@ class Game:
         return f"You and the dealer both have {p}. Push - your bet is returned."
 
     # ---------- internals ----------
+    def _handFor(self, hand):
+        return self.activeHand() if hand is None else hand
+
+    def _safeSave(self, fn, *args) -> bool:
+        try:
+            if fn(*args) is False:
+                raise RuntimeError("save returned False")
+            return True
+        except Exception as exc:          # any database error: report it, keep playing
+            self.saveErrors.append(f"{getattr(fn, '__name__', 'save')}: {exc}")
+            return False
+
     def _finishHand(self, hand) -> None:
         hand.isStood = True
         self._advance()
@@ -317,7 +371,12 @@ class Game:
         return self.deck.draw()
 
     def _reshuffle(self) -> None:
+        """New shuffled deck. Mid-round, cards already on the table are left out so no card
+        can appear twice (defect D3)."""
         self.deck.reset()
+        if self.state == PLAYER_TURN:
+            on_table = [c for h in self.hands for c in h.cards] + list(self.dealer.hand.cards)
+            self.deck.removeCards(on_table)
         self.deck.shuffle()
 
     def _fail(self, message: str) -> bool:

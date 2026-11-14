@@ -36,6 +36,12 @@ class Deck:
     def cardsRemaining(self) -> int:
         return len(self.cards)
 
+    def removeCards(self, cards) -> None:
+        """Take specific cards out of the deck (cards already on the table when reshuffling)."""
+        for card in cards:
+            if card in self.cards:
+                self.cards.remove(card)
+
 
 class StackedDeck(Deck):
     """Cards are drawn in exactly the order given. Never shuffles."""

@@ -36,3 +36,13 @@ def make_hand(factory):
             hand.addCard(card)
         return hand
     return _make
+
+
+@pytest.fixture
+def snapshot():
+    """Everything a rejected call must leave unchanged."""
+    def _snap(game, player):
+        return (player.getBalance(), game.state, game.deck.cardsRemaining(), game.activeHandIndex,
+                [(list(h.cards), h.bet, list(h.actions), h.isStood) for h in game.hands],
+                list(game.dealer.hand.cards), [r.outcome for r in game.results])
+    return _snap

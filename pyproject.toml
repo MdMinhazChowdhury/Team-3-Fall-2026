@@ -10,4 +10,8 @@ markers = [
     "sunny: normal, expected use",
     "rainy: invalid input or illegal action",
     "boundary: edge values (0, exact balance, 21, 17, empty deck)",
+    "performance: NFR3 timing and stability",
+    "security: tampering, illegal calls, integrity",
+    "reliability: NFR5 saving and crash recovery",
+    "regression: Sprint 2 defect fixes (D1-D3)",
 ]

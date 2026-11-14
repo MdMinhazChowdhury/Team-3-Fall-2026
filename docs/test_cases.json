@@ -1,0 +1,1008 @@
+{
+ "Unit": [
+  {
+   "id": "UT-C01",
+   "name": "test_card_values",
+   "type": "Sunny",
+   "desc": "Number cards = face value, J/Q/K = 10, Ace = 11 (soft value).",
+   "runs": 7,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-C02",
+   "name": "test_card_flip",
+   "type": "Sunny",
+   "desc": "flip() toggles face up/down.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-C03",
+   "name": "test_card_rejects_invalid",
+   "type": "Rainy",
+   "desc": "Invalid rank or suit raises ValueError.",
+   "runs": 4,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-C04",
+   "name": "test_card_rank_bounds_accepted",
+   "type": "Boundary",
+   "desc": "Lowest (Ace=1) and highest (King=13) ranks are valid.",
+   "runs": 2,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-D01",
+   "name": "test_deck_has_52_unique_cards",
+   "type": "Sunny",
+   "desc": "New deck has 52 cards, no duplicates, 13 of each suit.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-D02",
+   "name": "test_draw_removes_top_card",
+   "type": "Sunny",
+   "desc": "draw() returns the top card face up and shrinks the deck.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-D03",
+   "name": "test_shuffle_keeps_same_cards",
+   "type": "Sunny",
+   "desc": "Shuffling changes order but not contents.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-D04",
+   "name": "test_shuffle_is_unbiased",
+   "type": "Sunny",
+   "desc": "Over many shuffles each card lands in position 0 about equally often. [NFR6]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-D05",
+   "name": "test_draw_last_card_then_empty_raises",
+   "type": "Boundary",
+   "desc": "The 52nd draw works; the 53rd raises IndexError.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-D06",
+   "name": "test_reset_restores_full_deck",
+   "type": "Sunny",
+   "desc": "reset() after drawing restores 52 cards.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-D07",
+   "name": "test_stacked_deck_draw_order",
+   "type": "Sunny",
+   "desc": "StackedDeck draws in the given order and ignores shuffle().",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-F01",
+   "name": "test_creates_each_object",
+   "type": "Sunny",
+   "desc": "Factory returns the right class for each object.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-F02",
+   "name": "test_create_cards_from_codes",
+   "type": "Sunny",
+   "desc": "'AH 10D KS' parses to the right ranks and suits.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-F03",
+   "name": "test_register_new_deck_type",
+   "type": "Sunny",
+   "desc": "A new deck type can be added without changing Game (extensibility).",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-F04",
+   "name": "test_register_new_dealer_type",
+   "type": "Sunny",
+   "desc": "A variant dealer (hits soft 17) plugs in through the factory.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-F05",
+   "name": "test_unknown_types_rejected",
+   "type": "Rainy",
+   "desc": "Unknown deck/dealer names raise ValueError.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-F06",
+   "name": "test_bad_card_code_rejected",
+   "type": "Rainy",
+   "desc": "Malformed card codes raise an error.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-F07",
+   "name": "test_stacked_deck_via_factory",
+   "type": "Sunny",
+   "desc": "Factory builds a StackedDeck that keeps its order.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G01",
+   "name": "test_calculate_payout",
+   "type": "Sunny",
+   "desc": "Chips returned for a 100 bet: win 1:1, blackjack 3:2, push = bet, loss/bust = 0.",
+   "runs": 5,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G02",
+   "name": "test_blackjack_payout_rounds_down",
+   "type": "Boundary",
+   "desc": "Odd 3:2 payouts round down to whole chips (25 -> 25 + 37).",
+   "runs": 3,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G03",
+   "name": "test_determine_outcome",
+   "type": "Boundary",
+   "desc": "Every outcome case, including both-bust and blackjack vs 21.",
+   "runs": 9,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G04",
+   "name": "test_valid_bet",
+   "type": "Sunny",
+   "desc": "A bet within the balance is accepted.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G05",
+   "name": "test_bet_equal_to_balance_allowed",
+   "type": "Boundary",
+   "desc": "Betting the exact balance is allowed.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G06",
+   "name": "test_invalid_bets_rejected",
+   "type": "Rainy",
+   "desc": "Over balance, zero, negative, non-integer, and non-numeric bets are rejected.",
+   "runs": 7,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G07",
+   "name": "test_zero_balance_cannot_bet",
+   "type": "Rainy",
+   "desc": "A player with 0 chips can't bet anything.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G08",
+   "name": "test_action_before_round_rejected",
+   "type": "Rainy",
+   "desc": "Actions are blocked when no round is in progress.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G09",
+   "name": "test_unknown_action_rejected",
+   "type": "Rainy",
+   "desc": "Unknown action names are rejected.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G10",
+   "name": "test_explanations_mention_totals",
+   "type": "Sunny",
+   "desc": "Explanation compares the player's total to the dealer's. [FR5]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-G11",
+   "name": "test_rules_text_available",
+   "type": "Sunny",
+   "desc": "Rules and card values are available to the GUI. [FR1]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H01",
+   "name": "test_hand_value",
+   "type": "Sunny",
+   "desc": "Totals, including soft/hard aces (FR13).",
+   "runs": 8,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H02",
+   "name": "test_soft_and_hard",
+   "type": "Sunny",
+   "desc": "isSoft() is True only while an ace counts as 11.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H03",
+   "name": "test_blackjack",
+   "type": "Sunny",
+   "desc": "Ace + 10-value card on two cards is blackjack.",
+   "runs": 3,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H04",
+   "name": "test_three_card_21_is_not_blackjack",
+   "type": "Boundary",
+   "desc": "21 with three cards is not blackjack.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H05",
+   "name": "test_split_hand_21_is_not_blackjack",
+   "type": "Boundary",
+   "desc": "A+K on a split hand is 21, not a natural.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H06",
+   "name": "test_bust_boundary",
+   "type": "Boundary",
+   "desc": "21 is not bust, 22 is.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H07",
+   "name": "test_hidden_card_excluded_from_visible_value",
+   "type": "Sunny",
+   "desc": "visibleValue() ignores face-down cards.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H08",
+   "name": "test_can_split_pairs",
+   "type": "Sunny",
+   "desc": "Same-rank pairs can be split.",
+   "runs": 3,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H09",
+   "name": "test_cannot_split_non_pairs",
+   "type": "Rainy",
+   "desc": "Non-pairs (including mixed 10-value cards) and 3-card hands can't split.",
+   "runs": 4,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H10",
+   "name": "test_can_double_on_two_cards",
+   "type": "Sunny",
+   "desc": "Double allowed on the first two cards.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-H11",
+   "name": "test_cannot_double_after_hit_or_twice",
+   "type": "Rainy",
+   "desc": "No double after hitting, after doubling, or after standing.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-DL01",
+   "name": "test_dealer_hits_until_17",
+   "type": "Sunny",
+   "desc": "Dealer with 12 hits 3 then 2 and stands on 17 (FR8).",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-DL02",
+   "name": "test_dealer_16_hits_17_stands",
+   "type": "Boundary",
+   "desc": "Hits on 16, stands on hard 17 and soft 17.",
+   "runs": 3,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-DL03",
+   "name": "test_dealer_can_bust",
+   "type": "Sunny",
+   "desc": "Dealer with 16 drawing a 10 busts at 26.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "UT-DL04",
+   "name": "test_dealer_reveals_hole_card",
+   "type": "Sunny",
+   "desc": "revealHiddenCard() turns every card face up.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  }
+ ],
+ "Integration": [
+  {
+   "id": "IT-01",
+   "name": "test_stand_and_win",
+   "type": "Sunny",
+   "desc": "19 vs dealer 18 -> win 1:1, saved to DB, stats updated.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-02",
+   "name": "test_hit_then_win",
+   "type": "Sunny",
+   "desc": "12 hits a 6 -> 18, beats dealer 17.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-03",
+   "name": "test_hit_and_bust_ends_round",
+   "type": "Sunny",
+   "desc": "Player busts -> round ends at once, dealer draws nothing, bet lost.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-04",
+   "name": "test_hit_to_exactly_21_auto_stands",
+   "type": "Boundary",
+   "desc": "Reaching 21 by hitting finishes the hand automatically.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-05",
+   "name": "test_dealer_hits_and_busts",
+   "type": "Sunny",
+   "desc": "Dealer 16 hits a King and busts; player 18 wins.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-06",
+   "name": "test_dealer_wins_on_higher_total",
+   "type": "Sunny",
+   "desc": "Player 17 vs dealer 20 -> loss.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-07",
+   "name": "test_push_returns_bet",
+   "type": "Sunny",
+   "desc": "18 vs 18 -> push, balance unchanged.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-08",
+   "name": "test_player_blackjack_pays_3_to_2",
+   "type": "Sunny",
+   "desc": "Player natural ends the round immediately and pays 3:2.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-09",
+   "name": "test_dealer_blackjack_ends_round",
+   "type": "Sunny",
+   "desc": "Dealer natural -> player loses before acting.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-10",
+   "name": "test_both_blackjack_push",
+   "type": "Boundary",
+   "desc": "Both naturals -> push.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-11",
+   "name": "test_double_down_win",
+   "type": "Sunny",
+   "desc": "11 doubles, draws exactly one card (10 -> 21), bet doubled, paid 1:1 on 200.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-12",
+   "name": "test_double_after_hit_blocked",
+   "type": "Rainy",
+   "desc": "Doubling after hitting is rejected and nothing changes.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-13",
+   "name": "test_double_without_enough_chips_blocked",
+   "type": "Rainy",
+   "desc": "Can't double when the remaining balance is less than the bet.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-14",
+   "name": "test_double_with_exactly_enough_chips",
+   "type": "Boundary",
+   "desc": "Remaining balance == bet -> double allowed, balance goes to 0 during the hand.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-15",
+   "name": "test_split_pair_plays_two_hands",
+   "type": "Sunny",
+   "desc": "8-8 split, each hand gets a card, played in order, both paid.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-16",
+   "name": "test_split_non_pair_blocked",
+   "type": "Rainy",
+   "desc": "8-9 can't be split.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-17",
+   "name": "test_only_one_split_per_round",
+   "type": "Rainy",
+   "desc": "Drawing another 8 after a split can't be split again.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-18",
+   "name": "test_split_aces_one_card_each_no_blackjack",
+   "type": "Boundary",
+   "desc": "Split aces get one card each and stand; A+K after a split is 21 paid 1:1, not 3:2.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-19",
+   "name": "test_split_without_enough_chips_blocked",
+   "type": "Rainy",
+   "desc": "Can't split when the balance can't cover the second bet.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-20",
+   "name": "test_bet_over_balance_does_not_deal",
+   "type": "Rainy",
+   "desc": "Rejected bet -> no cards dealt, balance unchanged, still betting.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-21",
+   "name": "test_bet_whole_balance_and_lose_then_cannot_bet",
+   "type": "Boundary",
+   "desc": "All-in loss -> balance 0 -> next bet rejected (FR2).",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-22",
+   "name": "test_new_bet_during_round_blocked",
+   "type": "Rainy",
+   "desc": "Can't start a round while one is in progress.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-23",
+   "name": "test_action_after_round_over_blocked",
+   "type": "Rainy",
+   "desc": "Actions after the round ends are rejected.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-24",
+   "name": "test_available_actions",
+   "type": "Sunny",
+   "desc": "GUI button state: all four on a fresh pair, only hit/stand after a hit.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-25",
+   "name": "test_dealer_hole_card_hidden_during_player_turn",
+   "type": "Sunny",
+   "desc": "Dealer's second card is face down until the dealer plays.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "IT-26",
+   "name": "test_random_play_keeps_chip_accounting_consistent",
+   "type": "Sunny",
+   "desc": "2,000 rounds with a shuffled deck and random legal actions. Balance always equals start + sum of saved payouts, every hand is saved, the balance is saved once per round, and the deck reshuffles without errors.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  }
+ ],
+ "Service (API)": [
+  {
+   "id": "SV-01",
+   "name": "test_state_transitions",
+   "type": "Sunny",
+   "desc": "Betting -> player_turn (after startRound) -> round_over (after the last action) -> player_turn again on the next bet.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "SV-02",
+   "name": "test_return_types",
+   "type": "Sunny",
+   "desc": "Actions return bool, availableActions() returns a list of action names, resolveRound() returns a list of outcomes, getRules() returns text, lastError is a string.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "SV-03",
+   "name": "test_rejected_calls_change_nothing",
+   "type": "Rainy",
+   "desc": "Each illegal call returns False, sets a readable lastError, and leaves balance, deck, hands, and state unchanged.",
+   "runs": 7,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "SV-04",
+   "name": "test_success_clears_error",
+   "type": "Sunny",
+   "desc": "A successful call clears the previous error message.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "SV-05",
+   "name": "test_available_actions_match_what_works",
+   "type": "Boundary",
+   "desc": "Over 1,500 random rounds, every action listed by availableActions() succeeds and every action not listed is rejected (so GUI buttons never lie).",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "SV-06",
+   "name": "test_round_results_well_formed",
+   "type": "Sunny",
+   "desc": "Every RoundResult has a known outcome, an int payout matching the outcome, and a non-empty explanation.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  }
+ ],
+ "Database": [
+  {
+   "id": "DB-01",
+   "name": "test_create_records",
+   "type": "Sunny",
+   "desc": "The first round creates the player's balance row and a hand row. [Create]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DB-02",
+   "name": "test_read_back_matches",
+   "type": "Sunny",
+   "desc": "The stored hand has exactly the cards, actions, bet, outcome, and payout played. [Read]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DB-03",
+   "name": "test_update_balance_single_row",
+   "type": "Sunny",
+   "desc": "After several rounds there is still one balance row, holding the latest balance. [Update]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DB-04",
+   "name": "test_delete_history_only_that_player",
+   "type": "Sunny",
+   "desc": "Deleting one player's history leaves other players' data untouched. [Delete]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DB-05",
+   "name": "test_split_and_double_stored_correctly",
+   "type": "Boundary",
+   "desc": "A split stores two hand rows with their own bets; a doubled hand stores the doubled bet.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DB-06",
+   "name": "test_injection_style_username_stored_as_text",
+   "type": "Rainy",
+   "desc": "A username containing SQL is stored as plain text (parameterized queries); no table is dropped. Shows the query style Person B's DatabaseManager should use.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DB-07",
+   "name": "test_negative_balance_refused_by_schema",
+   "type": "Rainy",
+   "desc": "The balance column rejects negative values, so corrupt data can't be saved.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  }
+ ],
+ "Performance (NFR3)": [
+  {
+   "id": "PT-01",
+   "name": "test_round_call_latency_stub_db",
+   "type": "Sunny",
+   "desc": "2,000 random rounds (stub DB). Every call, including the one that ends the round and runs the dealer, finishes under 1 s; 99th percentile under 10 ms.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "PT-02",
+   "name": "test_round_call_latency_sqlite_db",
+   "type": "Sunny",
+   "desc": "500 rounds saving to a real SQLite file. Slowest call (including disk writes) is under 1 s.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "PT-03",
+   "name": "test_longest_dealer_turn",
+   "type": "Boundary",
+   "desc": "Worst-case dealer turn (dealer starts at soft 12 from two aces and draws small cards to 17). Standing to round result takes under 1 s.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "PT-04",
+   "name": "test_stability_20000_rounds",
+   "type": "Boundary",
+   "desc": "20,000 rounds back to back: no errors, memory does not grow (under 1 MB growth between round 2,000 and round 20,000), and total time under 20 s.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  }
+ ],
+ "Reliability (NFR5)": [
+  {
+   "id": "RL-01",
+   "name": "test_every_round_saved",
+   "type": "Sunny",
+   "desc": "After each of 200 rounds, the SQLite file holds every hand so far and the current balance.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "RL-02",
+   "name": "test_crash_mid_round_loses_only_that_round",
+   "type": "Sunny",
+   "desc": "The program is killed (os._exit) with a bet placed and a round in progress after 25+ rounds. On restart the file has the balance from the end of the last finished round (the unfinished bet is not saved); only the round in progress is lost.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "RL-03",
+   "name": "test_crash_between_rounds_loses_nothing",
+   "type": "Boundary",
+   "desc": "Killed right after a round finishes: saved balance matches exactly, nothing lost.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "RL-04",
+   "name": "test_save_hand_error_does_not_crash_round",
+   "type": "Rainy",
+   "desc": "SaveHand raises -> round still finishes and pays out, the error is reported in saveErrors, and the hand is kept in pendingSaves.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "RL-05",
+   "name": "test_failed_hand_saved_next_round",
+   "type": "Sunny",
+   "desc": "A hand that failed to save is saved at the end of the next round, in order.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "RL-06",
+   "name": "test_balance_save_error_reported_then_recovers",
+   "type": "Rainy",
+   "desc": "UpdateBalance raises -> error reported, round not affected; the next round saves the correct current balance.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "RL-07",
+   "name": "test_save_returning_false_counts_as_failure",
+   "type": "Rainy",
+   "desc": "SaveHand returning False (not raising) is also treated as a failed save.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "RL-08",
+   "name": "test_long_outage_then_recovery",
+   "type": "Boundary",
+   "desc": "Database down for 30 rounds, then back: every hand is saved exactly once, in order.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  }
+ ],
+ "Security": [
+  {
+   "id": "SC-01",
+   "name": "test_tampered_bets_rejected",
+   "type": "Rainy",
+   "desc": "Oversized, negative, fractional, NaN, infinite, string, bytes, list, bool and float bets are rejected and change nothing.",
+   "runs": 13,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "SC-02",
+   "name": "test_direct_double_down_cannot_skip_balance_check",
+   "type": "Rainy",
+   "desc": "Calling doubleDown() directly with too few chips is rejected. Before the fix the bet doubled without being paid for, giving free chips. [defect D1]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": true
+  },
+  {
+   "id": "SC-03",
+   "name": "test_direct_split_cannot_skip_rules",
+   "type": "Rainy",
+   "desc": "Calling split() directly on a non-pair, or without chips, is rejected. [defect D1]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": true
+  },
+  {
+   "id": "SC-04",
+   "name": "test_direct_actions_on_wrong_hand_rejected",
+   "type": "Rainy",
+   "desc": "Hit/stand/double on a hand that isn't in play (a made-up hand, or the first split hand after it finished) are rejected. [defect D1]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": true
+  },
+  {
+   "id": "SC-05",
+   "name": "test_resolve_round_twice_pays_once",
+   "type": "Rainy",
+   "desc": "Calling resolveRound() again after the round ended doesn't pay again. Before the fix, every extra call paid the winnings again. [defect D2]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": true
+  },
+  {
+   "id": "SC-06",
+   "name": "test_resolve_round_mid_turn_rejected",
+   "type": "Rainy",
+   "desc": "resolveRound() while the player is still deciding is rejected. [defect D2]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": true
+  },
+  {
+   "id": "SC-07",
+   "name": "test_fuzz_random_calls_keep_invariants",
+   "type": "Rainy",
+   "desc": "20,000 random calls (valid and invalid bets, real and fake actions, direct method calls, stray resolveRound calls). After every call: balance >= 0, balance = start + sum of saved payouts once a round ends, and no card appears twice on the table.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "SC-08",
+   "name": "test_balance_never_negative_all_in",
+   "type": "Boundary",
+   "desc": "3,000 all-in rounds that double or split whenever allowed: balance never goes below 0 and a broke player can't bet.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "SC-09",
+   "name": "test_shuffle_not_predictable",
+   "type": "Sunny",
+   "desc": "The default deck uses the OS random source (random.SystemRandom). Seeding Python's random module does not make the deck order repeat, and 200 new decks are all in different orders.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "SC-10",
+   "name": "test_no_duplicate_cards_when_deck_runs_out",
+   "type": "Boundary",
+   "desc": "When the deck runs out mid-round, the new deck leaves out the cards already on the table. Before the fix, 288 of 2,000 forced cases dealt a card that was already on the table. [defect D3]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": true
+  },
+  {
+   "id": "SC-11",
+   "name": "test_huge_balance_math_exact",
+   "type": "Boundary",
+   "desc": "Very large balances and bets are paid exactly (Python ints don't overflow).",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  }
+ ],
+ "Fairness / Portability / Maintainability (NFR6, 7, 10)": [
+  {
+   "id": "FA-01",
+   "name": "test_dealer_only_draws_from_top",
+   "type": "Sunny",
+   "desc": "The dealer's turn works with a deck that only allows draw(); it never reads, counts, or reorders undealt cards, and takes cards strictly in order from the top. [NFR6]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "FA-02",
+   "name": "test_every_card_every_position_uniform",
+   "type": "Sunny",
+   "desc": "Chi-square test over 52,000 shuffles: the Ace of Spades is equally likely to land in each of the 52 positions (statistic below the 0.1% critical value of 87.97 for 51 df). [NFR6]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "MT-01",
+   "name": "test_no_gui_imports",
+   "type": "Sunny",
+   "desc": "No module in src/blackjack imports a GUI library. [NFR10]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "MT-02",
+   "name": "test_standard_library_only_and_no_os_specific",
+   "type": "Sunny",
+   "desc": "Src/blackjack imports only the Python standard library and nothing tied to Windows, macOS, or Linux. [NFR7]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  }
+ ]
+}

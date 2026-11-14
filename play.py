@@ -97,6 +97,8 @@ def main():
         show(game)
         for r in game.results:
             print(f"  {r.outcome.upper()}: {r.explanation}")
+        for err in game.saveErrors:
+            print(f"  Warning - could not save: {err}")
         print()
         if player.getBalance() == 0:
             print("Out of chips.")
