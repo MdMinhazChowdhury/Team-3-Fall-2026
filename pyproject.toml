@@ -1,7 +1,7 @@
 [project]
 name = "blackjack-simulator"
-version = "0.1.0"
-requires-python = ">=3.9"
+version = "1.0.0"
+requires-python = ">=3.10"
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "tests"]
@@ -14,4 +14,5 @@ markers = [
     "security: tampering, illegal calls, integrity",
     "reliability: NFR5 saving and crash recovery",
     "regression: Sprint 2 defect fixes (D1-D3)",
+    "gui: Tkinter GUI tests (need a display)",
 ]

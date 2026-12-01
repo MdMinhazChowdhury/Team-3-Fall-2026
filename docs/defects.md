@@ -8,4 +8,4 @@ Found during Sprint 2 security testing of the Sprint 1 code. Each fix has a regr
 | D2 | Game.resolveRound | High | `resolveRound()` could be called again after a round ended, paying the winnings again each time. It could also be called mid-turn, ending the round early. | Runs only once per round, and only after every hand is finished; otherwise it changes nothing and sets `lastError`. | SC-05, SC-06 | Fixed |
 | D3 | Game._reshuffle | Medium | When the deck ran out mid-round, the new 52-card deck included cards already on the table, so the same card could be dealt twice (288 of 2,000 forced cases). | Mid-round reshuffles remove the cards on the table (new `Deck.removeCards()`) before shuffling. | SC-10 | Fixed |
 
-Regression: all 116 Sprint 1 test runs (70 test cases) pass unchanged after the fixes (`docs/regression_log_sprint1_tests.txt`).
+Regression: all 116 Sprint 1 test runs (70 test cases) pass unchanged after the fixes (Sprint 2). Phase 3 re-run of every Sprint 1 and Sprint 2 test after the new code: `docs/regression_log.txt` (174 runs, all pass).

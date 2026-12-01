@@ -1,4 +1,4 @@
-# Test Cases - Game Logic (Person C), Sprint 2
+# Test Cases - Blackjack Simulator (Phase 3 final)
 
 IEEE 829 format: ID, type, description with expected result, number of inputs run, actual result.
 Pass = actual result matched expected result.
@@ -7,6 +7,30 @@ Pass = actual result matched expected result.
 
 | ID | Type | Description / Expected Result | Inputs | Result |
 |---|---|---|---|---|
+| AC-01 | Sunny | Hash has algorithm, iterations, salt, digest; no plain text; same password -> different hashes. | 1 | Pass |
+| AC-02 | Rainy | Corrupt or foreign hash strings fail closed instead of raising. | 5 | Pass |
+| AC-03 | Sunny | After register + login the password text appears nowhere in the users table. | 1 | Pass |
+| AC-04 | Sunny | A new account is a Player with the 1,000-chip starting balance, unlocked. | 1 | Pass |
+| AC-05 | Rainy | Usernames must be 3-20 letters/numbers/_ ; passwords 8-128 chars. | 8 | Pass |
+| AC-06 | Boundary | Exactly 3/20-char usernames and 8/128-char passwords are allowed. | 2 | Pass |
+| AC-07 | Rainy | 'Tyler' can't be registered once 'tyler' exists. | 1 | Pass |
+| AC-08 | Sunny | Correct password returns the Player with balance, stats, and settings loaded. | 1 | Pass |
+| AC-09 | Rainy | The error doesn't reveal whether the username exists. | 1 | Pass |
+| AC-10 | Boundary | 4 failures leave the account open; the 5th locks it. | 1 | Pass |
+| AC-11 | Rainy | Once locked, even the right password fails until an admin unlocks. | 1 | Pass |
+| AC-12 | Boundary | 4 failures then a success -> count back to 0, so 4 more failures don't lock. | 1 | Pass |
+| AC-13 | Rainy | Non-string input fails without raising. | 3 | Pass |
+| AC-14 | Rainy | PlaceBet only takes positive whole numbers within the balance. | 7 | Pass |
+| AC-15 | Boundary | All-in works; adjustBalance can't push the balance below 0. | 1 | Pass |
+| AC-16 | Sunny | Blackjacks count as wins, busts as losses; win rate = wins / hands. | 1 | Pass |
+| AC-17 | Boundary | No division by zero before the first hand. | 1 | Pass |
+| AC-18 | Sunny | Unlock resets failed attempts and status; the log has the admin and a timestamp. | 1 | Pass |
+| AC-19 | Sunny | Balance change is saved and logged as 'old -> new'. | 1 | Pass |
+| AC-20 | Rainy | Negative or non-numeric balances are rejected and nothing is logged. | 9 | Pass |
+| AC-21 | Boundary | A balance of exactly 0 is allowed. | 1 | Pass |
+| AC-22 | Rainy | 'Player not found' for missing users; admins aren't returned as players. | 1 | Pass |
+| AC-23 | Rainy | An Admin object that hasn't logged in can't change anything. | 1 | Pass |
+| AC-24 | Sunny | Stored role -> class; a new role is added by registering a class. | 1 | Pass |
 | UT-C01 | Sunny | Number cards = face value, J/Q/K = 10, Ace = 11 (soft value). | 7 | Pass |
 | UT-C02 | Sunny | flip() toggles face up/down. | 1 | Pass |
 | UT-C03 | Rainy | Invalid rank or suit raises ValueError. | 4 | Pass |
@@ -56,6 +80,11 @@ Pass = actual result matched expected result.
 
 | ID | Type | Description / Expected Result | Inputs | Result |
 |---|---|---|---|---|
+| FS-01 | Sunny | Balance and stats carry over a logout/login after a real round. | 1 | Pass |
+| FS-02 | Sunny | 300 random rounds with the real classes; after each, the stored balance, the in-memory balance, and 1000 + sum of stored payouts all agree. | 1 | Pass |
+| FS-03 | Sunny | Player.stats updated by Game equals the stats recomputed from the database. | 1 | Pass |
+| FS-04 | Boundary | Process killed mid-round with the real DatabaseManager. After restart the balance is the one from the end of the last finished round and every finished hand is saved. [NFR5] | 1 | Pass |
+| FS-05 | Rainy | With a 0 balance the real Player can't start a round. [FR2] | 1 | Pass |
 | IT-01 | Sunny | 19 vs dealer 18 -> win 1:1, saved to DB, stats updated. | 1 | Pass |
 | IT-02 | Sunny | 12 hits a 6 -> 18, beats dealer 17. | 1 | Pass |
 | IT-03 | Sunny | Player busts -> round ends at once, dealer draws nothing, bet lost. | 1 | Pass |
@@ -105,6 +134,18 @@ Pass = actual result matched expected result.
 | DB-05 | Boundary | A split stores two hand rows with their own bets; a doubled hand stores the doubled bet. | 1 | Pass |
 | DB-06 | Rainy | A username containing SQL is stored as plain text (parameterized queries); no table is dropped. Shows the query style Person B's DatabaseManager should use. | 1 | Pass |
 | DB-07 | Rainy | The balance column rejects negative values, so corrupt data can't be saved. | 1 | Pass |
+| DM-01 | Sunny | User row created on register, read back by getUser, updated by saveUser. | 1 | Pass |
+| DM-02 | Sunny | A finished hand stores bet, both hands' cards, actions, outcome, payout (FR10). | 1 | Pass |
+| DM-03 | Sunny | Stored balance equals the in-memory balance once the round ends (NFR5). | 1 | Pass |
+| DM-04 | Sunny | GetHandHistory returns the newest hand first; limit caps the rows. | 1 | Pass |
+| DM-05 | Sunny | GetStats matches the hands saved (FR10). | 1 | Pass |
+| DM-06 | Boundary | A new player has all-zero stats (no division by zero). | 1 | Pass |
+| DM-07 | Rainy | If the hand insert fails, the balance update is rolled back too. | 1 | Pass |
+| DM-08 | Sunny | Closing and reopening the file keeps users, balance, and history (O3). | 1 | Pass |
+| DM-09 | Rainy | Parameterized queries - SQL in a lookup is treated as text, tables survive. | 1 | Pass |
+| DM-10 | Rainy | The balance column can't hold a negative number. | 1 | Pass |
+| DM-11 | Sunny | A split round saves one row per hand; the doubled hand stores the doubled bet. | 1 | Pass |
+| DM-12 | Sunny | [Delete] removing an account cascades to its hands, other players untouched. | 1 | Pass |
 
 ## Performance (NFR3)
 
@@ -152,3 +193,29 @@ Pass = actual result matched expected result.
 | FA-02 | Sunny | Chi-square test over 52,000 shuffles: the Ace of Spades is equally likely to land in each of the 52 positions (statistic below the 0.1% critical value of 87.97 for 51 df). [NFR6] | 1 | Pass |
 | MT-01 | Sunny | No module in src/blackjack imports a GUI library. [NFR10] | 1 | Pass |
 | MT-02 | Sunny | Src/blackjack imports only the Python standard library and nothing tied to Windows, macOS, or Linux. [NFR7] | 1 | Pass |
+
+## GUI
+
+| ID | Type | Description / Expected Result | Inputs | Result |
+|---|---|---|---|---|
+| GU-01 | Rainy | Register form shows the error and creates nothing. | 4 | Pass |
+| GU-02 | Rainy | Empty fields are caught before the database; a wrong password shows the generic error and the password box is cleared. | 1 | Pass |
+| GU-03 | Sunny | Every password entry hides what is typed. [NFR4] | 1 | Pass |
+| GU-04 | Sunny | New account -> main menu showing the balance from the database. | 1 | Pass |
+| GU-05 | Rainy | Opening a logged-in screen without a session goes back to the start screen. | 1 | Pass |
+| GU-06 | Rainy | A player who tries to open the admin panel is denied and the attempt is logged. | 1 | Pass |
+| GU-07 | Sunny | Rules screen opens from the start screen and shows card values. [NFR2, FR1] | 1 | Pass |
+| GU-08 | Sunny | 25 + 50 + 100 shows Bet: 175; Clear resets to 0. | 1 | Pass |
+| GU-09 | Rainy | Chips can't push the bet past the balance; 'Insufficient chips' is shown. [FR2] | 1 | Pass |
+| GU-10 | Rainy | Pressing Bet with an empty bet shows a message and starts nothing. | 1 | Pass |
+| GU-11 | Sunny | Integration - bet 100, hit, win. Screen shows the result, balance 1,100, and the database has the hand and the new balance. | 1 | Pass |
+| GU-12 | Sunny | Action buttons are enabled exactly when Game allows the action. [FR7] | 1 | Pass |
+| GU-13 | Rainy | Chips/Bet are disabled mid-round and leaving the table is blocked. | 1 | Pass |
+| GU-14 | Sunny | A whole round with only the keyboard: 3 (100), Enter, H. [NFR8] | 1 | Pass |
+| GU-15 | Boundary | From the last action to the result on screen (dealer turn, payout, save, redraw) takes under 1 second. [NFR3] | 1 | Pass |
+| GU-16 | Boundary | With 0 chips, Play shows the 'out of chips' message instead of the table. | 1 | Pass |
+| GU-17 | Boundary | A new player sees 'No games played yet.' and a dash for win rate. | 1 | Pass |
+| GU-18 | Sunny | After a round the stats and history screens show the database values. | 1 | Pass |
+| GU-19 | Sunny | Table color and card back persist across logout/login and recolor screens. [NFR1] | 1 | Pass |
+| GU-20 | Sunny | Locked player -> admin searches, unlocks, sets balance; player can log in again. | 1 | Pass |
+| GU-21 | Rainy | Unknown player and invalid balance show errors and change nothing. | 1 | Pass |

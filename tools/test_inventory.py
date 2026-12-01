@@ -12,6 +12,7 @@ SUITES = [  # (folder or file stem, suite name)
     ("database", "Database"), ("test_performance", "Performance (NFR3)"),
     ("test_reliability", "Reliability (NFR5)"), ("test_security", "Security"),
     ("test_fairness_portability", "Fairness / Portability / Maintainability (NFR6, 7, 10)"),
+    ("gui", "GUI"),
 ]
 
 
@@ -49,7 +50,7 @@ def collect(xml_path):
 
 def main():
     suites = collect(sys.argv[1])
-    out = ["# Test Cases - Game Logic (Person C), Sprint 2", "",
+    out = ["# Test Cases - Blackjack Simulator (Phase 3 final)", "",
            "IEEE 829 format: ID, type, description with expected result, number of inputs run, actual result.",
            "Pass = actual result matched expected result.", ""]
     for name, rows in suites.items():

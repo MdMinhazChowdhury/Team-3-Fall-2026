@@ -267,6 +267,7 @@ class Game:
 
         self.results = []
         for hand in self.hands:
+            hand.dealerCards = list(self.dealer.hand.cards)     # saved with the hand history (FR10)
             outcome = self.determineOutcome(hand)
             returned = self.calculatePayout(hand, outcome)
             net = returned - hand.bet

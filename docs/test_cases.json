@@ -1,6 +1,222 @@
 {
  "Unit": [
   {
+   "id": "AC-01",
+   "name": "test_AC01_password_stored_as_salted_hash",
+   "type": "Sunny",
+   "desc": "Hash has algorithm, iterations, salt, digest; no plain text; same password -> different hashes.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-02",
+   "name": "test_AC02_bad_stored_hash_never_verifies",
+   "type": "Rainy",
+   "desc": "Corrupt or foreign hash strings fail closed instead of raising.",
+   "runs": 5,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-03",
+   "name": "test_AC03_database_never_holds_plain_password",
+   "type": "Sunny",
+   "desc": "After register + login the password text appears nowhere in the users table.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-04",
+   "name": "test_AC04_register_creates_player_with_starting_balance",
+   "type": "Sunny",
+   "desc": "A new account is a Player with the 1,000-chip starting balance, unlocked.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-05",
+   "name": "test_AC05_register_rejects_bad_input",
+   "type": "Rainy",
+   "desc": "Usernames must be 3-20 letters/numbers/_ ; passwords 8-128 chars.",
+   "runs": 8,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-06",
+   "name": "test_AC06_register_accepts_limits",
+   "type": "Boundary",
+   "desc": "Exactly 3/20-char usernames and 8/128-char passwords are allowed.",
+   "runs": 2,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-07",
+   "name": "test_AC07_duplicate_username_rejected_case_insensitive",
+   "type": "Rainy",
+   "desc": "'Tyler' can't be registered once 'tyler' exists.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-08",
+   "name": "test_AC08_login_success_loads_account",
+   "type": "Sunny",
+   "desc": "Correct password returns the Player with balance, stats, and settings loaded.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-09",
+   "name": "test_AC09_wrong_password_and_unknown_user_get_same_message",
+   "type": "Rainy",
+   "desc": "The error doesn't reveal whether the username exists.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-10",
+   "name": "test_AC10_locks_on_fifth_failed_attempt",
+   "type": "Boundary",
+   "desc": "4 failures leave the account open; the 5th locks it.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-11",
+   "name": "test_AC11_locked_account_rejects_correct_password",
+   "type": "Rainy",
+   "desc": "Once locked, even the right password fails until an admin unlocks.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-12",
+   "name": "test_AC12_success_resets_failed_count",
+   "type": "Boundary",
+   "desc": "4 failures then a success -> count back to 0, so 4 more failures don't lock.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-13",
+   "name": "test_AC13_login_with_wrong_types_fails_cleanly",
+   "type": "Rainy",
+   "desc": "Non-string input fails without raising.",
+   "runs": 3,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-14",
+   "name": "test_AC14_player_placeBet_rejects_bad_amounts",
+   "type": "Rainy",
+   "desc": "PlaceBet only takes positive whole numbers within the balance.",
+   "runs": 7,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-15",
+   "name": "test_AC15_player_can_bet_entire_balance_but_not_go_negative",
+   "type": "Boundary",
+   "desc": "All-in works; adjustBalance can't push the balance below 0.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-16",
+   "name": "test_AC16_stats_update_and_win_rate",
+   "type": "Sunny",
+   "desc": "Blackjacks count as wins, busts as losses; win rate = wins / hands.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-17",
+   "name": "test_AC17_win_rate_with_no_hands_is_zero",
+   "type": "Boundary",
+   "desc": "No division by zero before the first hand.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-18",
+   "name": "test_AC18_admin_unlocks_account_and_logs_it",
+   "type": "Sunny",
+   "desc": "Unlock resets failed attempts and status; the log has the admin and a timestamp.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-19",
+   "name": "test_AC19_admin_resets_balance_and_logs_old_and_new",
+   "type": "Sunny",
+   "desc": "Balance change is saved and logged as 'old -> new'.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-20",
+   "name": "test_AC20_admin_rejects_invalid_balance",
+   "type": "Rainy",
+   "desc": "Negative or non-numeric balances are rejected and nothing is logged.",
+   "runs": 9,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-21",
+   "name": "test_AC21_admin_can_set_balance_to_zero",
+   "type": "Boundary",
+   "desc": "A balance of exactly 0 is allowed.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-22",
+   "name": "test_AC22_search_unknown_player_or_admin_returns_none",
+   "type": "Rainy",
+   "desc": "'Player not found' for missing users; admins aren't returned as players.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-23",
+   "name": "test_AC23_admin_actions_require_login",
+   "type": "Rainy",
+   "desc": "An Admin object that hasn't logged in can't change anything.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "AC-24",
+   "name": "test_AC24_user_factory_builds_role_classes_and_accepts_new_roles",
+   "type": "Sunny",
+   "desc": "Stored role -> class; a new role is added by registering a class.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
    "id": "UT-C01",
    "name": "test_card_values",
    "type": "Sunny",
@@ -399,6 +615,51 @@
  ],
  "Integration": [
   {
+   "id": "FS-01",
+   "name": "test_FS01_register_login_play_logout_login",
+   "type": "Sunny",
+   "desc": "Balance and stats carry over a logout/login after a real round.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "FS-02",
+   "name": "test_FS02_random_rounds_keep_db_and_memory_in_sync",
+   "type": "Sunny",
+   "desc": "300 random rounds with the real classes; after each, the stored balance, the in-memory balance, and 1000 + sum of stored payouts all agree.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "FS-03",
+   "name": "test_FS03_memory_stats_match_db_stats",
+   "type": "Sunny",
+   "desc": "Player.stats updated by Game equals the stats recomputed from the database.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "FS-04",
+   "name": "test_FS04_crash_mid_round_loses_only_that_round",
+   "type": "Boundary",
+   "desc": "Process killed mid-round with the real DatabaseManager. After restart the balance is the one from the end of the last finished round and every finished hand is saved. [NFR5]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "FS-05",
+   "name": "test_FS05_broke_player_cannot_bet",
+   "type": "Rainy",
+   "desc": "With a 0 balance the real Player can't start a round. [FR2]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
    "id": "IT-01",
    "name": "test_stand_and_win",
    "type": "Sunny",
@@ -752,6 +1013,114 @@
    "runs": 1,
    "result": "Pass",
    "regression": false
+  },
+  {
+   "id": "DM-01",
+   "name": "test_DM01_user_create_read_update",
+   "type": "Sunny",
+   "desc": "User row created on register, read back by getUser, updated by saveUser.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-02",
+   "name": "test_DM02_hand_saved_with_cards_actions_and_dealer_cards",
+   "type": "Sunny",
+   "desc": "A finished hand stores bet, both hands' cards, actions, outcome, payout (FR10).",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-03",
+   "name": "test_DM03_balance_saved_after_round",
+   "type": "Sunny",
+   "desc": "Stored balance equals the in-memory balance once the round ends (NFR5).",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-04",
+   "name": "test_DM04_history_newest_first_and_limit",
+   "type": "Sunny",
+   "desc": "GetHandHistory returns the newest hand first; limit caps the rows.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-05",
+   "name": "test_DM05_stats_computed_from_history",
+   "type": "Sunny",
+   "desc": "GetStats matches the hands saved (FR10).",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-06",
+   "name": "test_DM06_stats_with_no_hands",
+   "type": "Boundary",
+   "desc": "A new player has all-zero stats (no division by zero).",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-07",
+   "name": "test_DM07_hand_and_balance_saved_in_one_transaction",
+   "type": "Rainy",
+   "desc": "If the hand insert fails, the balance update is rolled back too.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-08",
+   "name": "test_DM08_data_survives_reopen",
+   "type": "Sunny",
+   "desc": "Closing and reopening the file keeps users, balance, and history (O3).",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-09",
+   "name": "test_DM09_sql_in_username_is_just_text",
+   "type": "Rainy",
+   "desc": "Parameterized queries - SQL in a lookup is treated as text, tables survive.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-10",
+   "name": "test_DM10_negative_balance_rejected_by_schema",
+   "type": "Rainy",
+   "desc": "The balance column can't hold a negative number.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-11",
+   "name": "test_DM11_split_saves_two_rows_with_own_bets",
+   "type": "Sunny",
+   "desc": "A split round saves one row per hand; the doubled hand stores the doubled bet.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "DM-12",
+   "name": "test_DM12_deleting_user_deletes_their_hands_only",
+   "type": "Sunny",
+   "desc": "[Delete] removing an account cascades to its hands, other players untouched.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
   }
  ],
  "Performance (NFR3)": [
@@ -1000,6 +1369,197 @@
    "name": "test_standard_library_only_and_no_os_specific",
    "type": "Sunny",
    "desc": "Src/blackjack imports only the Python standard library and nothing tied to Windows, macOS, or Linux. [NFR7]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  }
+ ],
+ "GUI": [
+  {
+   "id": "GU-01",
+   "name": "test_GU01_register_form_blocks_bad_input",
+   "type": "Rainy",
+   "desc": "Register form shows the error and creates nothing.",
+   "runs": 4,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-02",
+   "name": "test_GU02_login_form_empty_and_wrong_password",
+   "type": "Rainy",
+   "desc": "Empty fields are caught before the database; a wrong password shows the generic error and the password box is cleared.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-03",
+   "name": "test_GU03_password_fields_are_masked",
+   "type": "Sunny",
+   "desc": "Every password entry hides what is typed. [NFR4]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-04",
+   "name": "test_GU04_register_goes_straight_to_menu_with_balance",
+   "type": "Sunny",
+   "desc": "New account -> main menu showing the balance from the database.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-05",
+   "name": "test_GU05_screens_need_login",
+   "type": "Rainy",
+   "desc": "Opening a logged-in screen without a session goes back to the start screen.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-06",
+   "name": "test_GU06_non_admin_denied_admin_panel_and_logged",
+   "type": "Rainy",
+   "desc": "A player who tries to open the admin panel is denied and the attempt is logged.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-07",
+   "name": "test_GU07_rules_reachable_without_login",
+   "type": "Sunny",
+   "desc": "Rules screen opens from the start screen and shows card values. [NFR2, FR1]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-08",
+   "name": "test_GU08_chips_build_bet_and_clear",
+   "type": "Sunny",
+   "desc": "25 + 50 + 100 shows Bet: 175; Clear resets to 0.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-09",
+   "name": "test_GU09_bet_over_balance_blocked",
+   "type": "Rainy",
+   "desc": "Chips can't push the bet past the balance; 'Insufficient chips' is shown. [FR2]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-10",
+   "name": "test_GU10_bet_with_no_chips",
+   "type": "Rainy",
+   "desc": "Pressing Bet with an empty bet shows a message and starts nothing.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-11",
+   "name": "test_GU11_full_round_updates_screen_and_database",
+   "type": "Sunny",
+   "desc": "Integration - bet 100, hit, win. Screen shows the result, balance 1,100, and the database has the hand and the new balance.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-12",
+   "name": "test_GU12_buttons_match_legal_actions",
+   "type": "Sunny",
+   "desc": "Action buttons are enabled exactly when Game allows the action. [FR7]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-13",
+   "name": "test_GU13_betting_locked_during_round_and_menu_blocked",
+   "type": "Rainy",
+   "desc": "Chips/Bet are disabled mid-round and leaving the table is blocked.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-14",
+   "name": "test_GU14_keyboard_plays_a_round",
+   "type": "Sunny",
+   "desc": "A whole round with only the keyboard: 3 (100), Enter, H. [NFR8]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-15",
+   "name": "test_GU15_result_displayed_within_one_second",
+   "type": "Boundary",
+   "desc": "From the last action to the result on screen (dealer turn, payout, save, redraw) takes under 1 second. [NFR3]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-16",
+   "name": "test_GU16_out_of_chips_cannot_open_table",
+   "type": "Boundary",
+   "desc": "With 0 chips, Play shows the 'out of chips' message instead of the table.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-17",
+   "name": "test_GU17_stats_empty_state",
+   "type": "Boundary",
+   "desc": "A new player sees 'No games played yet.' and a dash for win rate.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-18",
+   "name": "test_GU18_stats_and_history_show_saved_hands",
+   "type": "Sunny",
+   "desc": "After a round the stats and history screens show the database values.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-19",
+   "name": "test_GU19_settings_saved_and_applied_at_next_login",
+   "type": "Sunny",
+   "desc": "Table color and card back persist across logout/login and recolor screens. [NFR1]",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-20",
+   "name": "test_GU20_admin_unlocks_and_resets_balance",
+   "type": "Sunny",
+   "desc": "Locked player -> admin searches, unlocks, sets balance; player can log in again.",
+   "runs": 1,
+   "result": "Pass",
+   "regression": false
+  },
+  {
+   "id": "GU-21",
+   "name": "test_GU21_admin_bad_input",
+   "type": "Rainy",
+   "desc": "Unknown player and invalid balance show errors and change nothing.",
    "runs": 1,
    "result": "Pass",
    "regression": false
